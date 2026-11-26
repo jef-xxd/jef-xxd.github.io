@@ -1,0 +1,507 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jefferson Ray Virrey Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: split hero with a 3D workstation, then alternating text / 3D bands. One deliberate black, neon-lit look. */
+:root{
+  color-scheme:dark;
+  --bg:#000000; --panel:#0c0e13; --line:#232833; --text:#eef5f8; --muted:#9db8ca;
+  --gold:#ffbe3d; --river:#37d0c0; --coral:#ff7a66;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 var(--body);overflow-x:hidden}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:18px}
+h3{font-size:1.35rem}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px}
+.brand{font:800 1.15rem var(--display);text-decoration:none}
+.brand b{color:var(--gold)}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--muted);font-size:.9rem}
+.links a:hover{color:var(--text)}
+
+section{padding-block:84px;scroll-margin-top:60px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split>*{min-width:0}
+.stage{position:relative;height:440px}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.nogl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px;padding:20px}
+.hint{position:absolute;bottom:0;left:0;right:0;text-align:center;font:.74rem var(--mono);color:var(--muted);pointer-events:none}
+
+.hero{padding-block:48px 64px;position:relative}
+.hero .split{grid-template-columns:.9fr 1.1fr}
+.hero h1{font-size:clamp(2.7rem,6.5vw,5rem);font-weight:800;overflow-wrap:anywhere}
+.hero h1 span{display:block;color:var(--gold)}
+.role{font-size:1.2rem;color:var(--muted);margin-block:20px 28px}
+.hero .stage{height:540px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:600 .95rem var(--body);padding:13px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#2a1a00}
+
+.facts{display:grid;grid-template-columns:auto 1fr;margin:26px 0 0;border-top:1px solid var(--line)}
+.facts dt,.facts dd{padding:12px 0;margin:0;border-bottom:1px solid var(--line)}
+.facts dt{font:.78rem/2.1 var(--mono);color:var(--river);padding-right:28px}
+.codecard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;font:.9rem/1.9 var(--mono);overflow-x:auto;transform:perspective(900px) rotateY(-9deg) rotateX(3deg);box-shadow:30px 34px 60px rgba(0,0,0,.35);margin:0}
+.k{color:var(--coral)}.s{color:var(--gold)}.v{color:var(--river)}
+
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.keys button{font:.82rem var(--mono);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.keys button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+#skillInfo{min-height:96px;border-top:1px solid var(--line);padding-top:16px}
+
+.degree{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--gold);margin-bottom:10px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.art{height:170px;display:grid;place-items:center;perspective:600px;background:linear-gradient(160deg,#151a24,#07080b)}
+.cube{width:64px;height:64px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube i{position:absolute;inset:0;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.cube i:nth-child(1){transform:translateZ(32px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(32px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(32px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(32px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(32px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(32px)}
+@keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.card div.body{padding:20px}
+.card p{color:var(--muted);margin:10px 0 14px}
+.tag{font:.74rem var(--mono);color:var(--river)}
+
+.contact{background:var(--bg);border-top:1px solid var(--line)}
+.number{font:600 clamp(1.5rem,4.4vw,2.6rem) var(--mono);color:var(--gold);margin-block:20px;user-select:all;overflow-wrap:anywhere}
+.email{font:600 clamp(1.05rem,2.6vw,1.5rem) var(--mono);color:var(--river);margin-block:30px 16px;user-select:all;overflow-wrap:anywhere}
+footer{padding-block:28px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:860px){
+  .links{gap:6px 11px}.links a{font-size:.8rem}
+  .split,.hero .split,.grid{grid-template-columns:1fr}
+  .stage,.hero .stage{height:380px}
+  .codecard{transform:none;font-size:.78rem}
+  section{padding-block:56px}
+}
+/* wide screens: information on the left, one pinned 3D model on the right */
+@media (min-width:861px){
+  main section{min-height:92vh;display:flex;align-items:center}
+  main section>.wrap{width:100%}
+  .split,.hero .split{grid-template-columns:1fr 1fr}
+  #about .split>*{grid-column:1}
+  #projects .wrap>*{max-width:calc(50% - 20px)}
+  .grid{grid-template-columns:1fr}
+  .art{height:120px}
+  .split .stage,.hero .split .stage{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 70px);height:calc(100% - 90px);left:calc(50% + 20px);right:max(16px,calc(50% - 564px));opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+  .split .stage.on,.hero .split .stage.on{opacity:1;visibility:visible}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cube{animation:none;transform:rotateX(-24deg) rotateY(35deg)}.card{transition:none}}
+</style>
+
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="#home"><b>&lt;/&gt;</b> <span data-f="name"></span></a>
+  <div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Work with me</a></div>
+</nav></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap split">
+  <div>
+    <h1>Hi, I'm <span data-f="name"></span></h1>
+    <p class="role" data-f="tagline"></p>
+    <div class="btns"><a class="btn primary" href="#contact">Work with me</a><a class="btn" href="#projects">See my systems</a></div>
+  </div>
+  <div class="stage" id="deskStage"><canvas aria-label="Futuristic 3D energy core"></canvas><div class="hint">scroll or drag to rotate</div></div>
+</div></section>
+
+<section id="about"><div class="wrap split">
+  <div>
+    <h2>About me</h2>
+    <p data-f="bio"></p>
+    <dl class="facts">
+      <dt>name</dt><dd data-f="name"></dd>
+      <dt>age</dt><dd data-f="age"></dd>
+      <dt>course</dt><dd>BS Information Technology</dd>
+      <dt>based in</dt><dd data-f="location"></dd>
+    </dl>
+  </div>
+  <pre class="codecard"><span class="k">const</span> developer = {
+  name: <span class="s">"<span data-f="name"></span>"</span>,
+  degree: <span class="s">"BSIT"</span>,
+  frontend: [<span class="v">"React"</span>, <span class="v">"Tailwind"</span>],
+  backend: [<span class="v">"Laravel"</span>, <span class="v">"PHP"</span>],
+  database: <span class="v">"MySQL"</span>,
+  openToWork: <span class="k">true</span>
+};</pre>
+</div></section>
+
+<section id="skills"><div class="wrap split">
+  <div class="stage" id="keyStage"><canvas aria-label="3D holographic ring with one node per technology"></canvas><div class="hint">tap a node · drag to rotate</div></div>
+  <div>
+    <h2>Languages and tools</h2>
+    <p>Each node is part of my stack. Press one to see what I use it for.</p>
+    <div class="keys" id="keyList"></div>
+    <div id="skillInfo" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap split">
+  <div>
+    <h2>Education</h2>
+    <h3 class="degree">BS Information Technology</h3>
+    <p><strong>PHINMA Cagayan de Oro College</strong><br>Cagayan de Oro City, Philippines</p>
+    <p data-f="eduNote"></p>
+  </div>
+  <div class="stage" id="capStage"><canvas aria-label="3D hologram graduation cap"></canvas></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Systems I've built</h2>
+  <p>These are temporary entries. Real project titles are coming soon.</p>
+  <div class="grid" id="projectGrid"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap split">
+  <div>
+    <h2>Work with me</h2>
+    <p>Need a web system, a dashboard or an API? Call, text or email me and tell me what you're building.</p>
+    <div class="number" id="number" data-f="phone"></div>
+    <div class="btns"><button class="btn primary" id="copy" type="button">Copy number</button><a class="btn" id="call">Call</a></div>
+    <div class="email" id="email" data-f="email"></div>
+    <div class="btns"><button class="btn primary" id="copyEmail" type="button">Copy email</button><a class="btn" id="mail">Send email</a></div>
+  </div>
+  <div class="stage" id="phoneStage"><canvas aria-label="3D globe with signal links"></canvas></div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> <span data-f="name"></span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===================== EDIT YOUR DETAILS HERE ===================== */
+const PROFILE = {
+  name: "Jefferson Ray Virrey",
+  age: "21",
+  tagline: "Web developer building systems with Laravel, React and MySQL.",
+  bio: "I'm an Information Technology graduate who enjoys turning everyday problems into working web systems. I care about clean interfaces, well-structured databases and code the next developer can read.",
+  location: "Cagayan de Oro, Philippines",
+  eduNote: "My studies covered programming, database design, web development and system analysis.",
+  phone: "+63 997 426 9653",
+  email: "virreystudent2@gmail.com"
+};
+const PROJECTS = [
+  { title: "System Title One",   text: "Short description of what this system does and who uses it.", stack: "Laravel · MySQL" },
+  { title: "System Title Two",   text: "Short description of what this system does and who uses it.", stack: "React · Tailwind" },
+  { title: "System Title Three", text: "Short description of what this system does and who uses it.", stack: "PHP · REST API" }
+];
+/* ================================================================== */
+
+const SKILLS = [
+  ["JavaScript","JS","#f7df1e","#26220a","Interactivity and application logic in the browser."],
+  ["HTML","HTML","#e8562a","#ffffff","Semantic, accessible page structure."],
+  ["React","⚛","#20303f","#61dafb","Reusable components and dynamic interfaces."],
+  ["Tailwind","TW","#38bdf8","#06283d","Fast, consistent, responsive styling."],
+  ["PHP","PHP","#7a7fbf","#ffffff","Server-side logic behind web systems."],
+  ["MySQL","SQL","#00758f","#ffffff","Relational database design and queries."],
+  ["Laravel","LV","#ff4d3d","#ffffff","Full-stack PHP apps with routing, auth and Eloquent."],
+  ["Git","git","#f05033","#ffffff","Version control, branching and collaboration."],
+  ["REST","API","#37d0c0","#06302b","Designing and consuming APIs that connect systems."]
+];
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll("[data-f]").forEach(el => el.textContent = PROFILE[el.dataset.f]);
+$("#year").textContent = new Date().getFullYear();
+const dial = PROFILE.phone.replace(/[^\d+]/g,"");
+if (!/X/i.test(PROFILE.phone)) $("#call").href = "tel:" + dial; else $("#call").hidden = true;
+if (!/@example\.com$/i.test(PROFILE.email)) $("#mail").href = "mailto:" + PROFILE.email; else $("#mail").hidden = true;
+function copyable(button, source, value, done){
+  $(button).addEventListener("click", e => {
+    const b = e.currentTarget;
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($(source)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected, now copy it"; };
+    try { navigator.clipboard.writeText(value).then(() => b.textContent = done, fallback); } catch { fallback(); }
+  });
+}
+copyable("#copy", "#number", PROFILE.phone, "Number copied");
+copyable("#copyEmail", "#email", PROFILE.email, "Email copied");
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* project cards */
+PROJECTS.forEach((p,i) => {
+  const c = document.createElement("article");
+  c.className = "card";
+  c.innerHTML = '<div class="art"><div class="cube" style="--c:' + ["#ffbe3d","#37d0c0","#ff7a66"][i%3] + '"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="body"><h3></h3><p></p><span class="tag"></span></div>';
+  c.querySelector("h3").textContent = p.title;
+  c.querySelector("p").textContent = p.text;
+  c.querySelector(".tag").textContent = p.stack;
+  if (!calm) {
+    c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.transform = `perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*12}deg)`; });
+    c.addEventListener("pointerleave", () => c.style.transform = "");
+  }
+  $("#projectGrid").appendChild(c);
+});
+
+/* skill buttons (work with or without 3D) */
+let active = 0;
+function select(i){
+  active = i;
+  document.querySelectorAll("#keyList button").forEach((b,n) => b.setAttribute("aria-pressed", n===i));
+  $("#skillInfo").innerHTML = "<h3></h3><p></p>";
+  $("#skillInfo h3").textContent = SKILLS[i][0];
+  $("#skillInfo p").textContent = SKILLS[i][4];
+}
+SKILLS.forEach((s,i) => { const b = document.createElement("button"); b.type="button"; b.textContent=s[0]; b.onclick=()=>select(i); $("#keyList").appendChild(b); });
+select(0);
+
+/* which pinned model goes with which section */
+const SHOW = { home:"deskStage", about:"deskStage", skills:"keyStage", education:"capStage", projects:"deskStage", contact:"phoneStage" };
+const wide = matchMedia("(min-width:861px)");
+function pickStage(){
+  let current = "home";
+  document.querySelectorAll("main section").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .5) current = s.id; });
+  document.querySelectorAll(".stage").forEach(s => s.classList.toggle("on", s.id === SHOW[current]));
+}
+addEventListener("scroll", pickStage, {passive:true});
+addEventListener("resize", pickStage);
+pickStage();
+
+/* ============================ 3D ============================ */
+function noGL(){ document.querySelectorAll(".stage").forEach(s => s.innerHTML = '<div class="nogl">The 3D model could not load on this device.</div>'); }
+
+function init3D(){
+  const T = THREE;
+  const col = h => new T.Color(h).convertSRGBToLinear();
+  const mat = (h,o={}) => new T.MeshStandardMaterial(Object.assign({color:col(h),roughness:.55,metalness:.1},o));
+  function add(parent,geo,m,x=0,y=0,z=0){ const o = new T.Mesh(geo,m); o.position.set(x,y,z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; }
+  /* box with rounded edges */
+  function rbox(w,h,d,r=.08){
+    r = Math.min(r,w/2-.001,h/2-.001,d/2-.001);
+    const s = new T.Shape(), x=-w/2+r, y=-h/2+r, W=w-2*r, H=h-2*r;
+    s.absarc(x,y,.001,Math.PI,Math.PI*1.5); s.absarc(x+W,y,.001,Math.PI*1.5,Math.PI*2);
+    s.absarc(x+W,y+H,.001,0,Math.PI*.5); s.absarc(x,y+H,.001,Math.PI*.5,Math.PI);
+    const g = new T.ExtrudeGeometry(s,{depth:d-2*r,bevelThickness:r,bevelSize:r,bevelSegments:4,curveSegments:4});
+    g.center(); return g;
+  }
+  const box = (w,h,d) => new T.BoxGeometry(w,h,d);
+  const cyl = (a,b,h,n=32) => new T.CylinderGeometry(a,b,h,n);
+  function canvasTex(w,h,draw){
+    const c = document.createElement("canvas"); c.width=w; c.height=h; draw(c.getContext("2d"),w,h);
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  const screenMat = t => new T.MeshBasicMaterial({map:t,toneMapped:false});
+
+  function stage(id, camPos, target, turn, build){
+    const host = document.getElementById(id), canvas = host.querySelector("canvas");
+    const renderer = new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(32,1,.1,100), root = new T.Group();
+    scene.add(root);
+    scene.add(new T.HemisphereLight(0xcfe9ff,0x1a2230,.8));
+    const sun = new T.DirectionalLight(0xffe2b0,1.5); sun.position.set(5,8,6); sun.castShadow = true;
+    sun.shadow.mapSize.set(1024,1024); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03;
+    Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});
+    sun.shadow.camera.updateProjectionMatrix(); scene.add(sun);
+    const rim = new T.PointLight(0x37d0c0,1.2,25); rim.position.set(-6,3,-3); scene.add(rim);
+
+    const api = build(root,camera,canvas) || {};
+    const look = new T.Vector3(...target);
+    function resize(){
+      const w = host.clientWidth, h = host.clientHeight; if(!w||!h) return;
+      renderer.setSize(w,h,false); camera.aspect = w/h;
+      const k = Math.max(1, 1.15/camera.aspect);
+      camera.position.set(...camPos).sub(look).multiplyScalar(k).add(look);
+      camera.lookAt(look); camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(host); resize();
+
+    let drag = null, spin = 0, moved = 0;
+    canvas.addEventListener("pointerdown", e => { drag = e.clientX; moved = 0; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", e => { if(drag===null) return; const d = e.clientX-drag; spin += d*.008; moved += Math.abs(d); drag = e.clientX; });
+    canvas.addEventListener("pointerup", e => { if(drag!==null && moved<6 && api.tap) api.tap(e); drag = null; });
+    canvas.addEventListener("pointercancel", () => drag = null);
+
+    let visible = true;
+    /* -1..1: where the model sits relative to the middle of the screen (the hero starts at 0) */
+    function scrollPos(){
+      if(calm) return 0;
+      if(id==="deskStage") return wide.matches ? scrollY/innerHeight*.6 : Math.min(1, scrollY/innerHeight);
+      const r = (wide.matches ? host.closest("section") : host).getBoundingClientRect();
+      return Math.max(-1, Math.min(1, (r.top + r.height/2 - innerHeight/2)/innerHeight));
+    }
+    let eased = scrollPos();
+    new IntersectionObserver(es => visible = es[0].isIntersecting).observe(host);
+    const clock = new T.Clock(); let t = 0;
+    (function loop(){
+      requestAnimationFrame(loop);
+      const dt = Math.min(clock.getDelta(),.05);
+      if(!visible || (wide.matches && !host.classList.contains("on"))) return;
+      if(!calm) t += dt;
+      eased += (scrollPos() - eased) * Math.min(1, dt*8);
+      root.rotation.y = spin + Math.sin(t*.35)*.18 + eased*turn;
+      root.rotation.x = Math.max(-1, Math.min(1, eased))*.12;
+      if(api.tick) api.tick(t,dt);
+      renderer.render(scene,camera);
+    })();
+  }
+
+  /* ---------- shared sci-fi parts ---------- */
+  const CYAN="#35e6ff", VIOLET="#9b6bff", GOLD="#ffbe3d", PINK="#ff5fa8";
+  const holo = (c,o=1) => new T.MeshBasicMaterial({color:col(c),transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false});
+  const dot = canvasTex(64,64,c => { const g=c.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(.25,"rgba(255,255,255,.6)"); g.addColorStop(1,"rgba(255,255,255,0)"); c.fillStyle=g; c.fillRect(0,0,64,64); });
+  function halo(parent,c,size,o=.6){ const s=new T.Sprite(new T.SpriteMaterial({map:dot,color:col(c),transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false})); s.scale.setScalar(size); parent.add(s); return s; }
+  function edges(parent,geo,c,o=.9){ const l=new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:col(c),transparent:true,opacity:o,toneMapped:false})); parent.add(l); return l; }
+  function points(parent,list,c,size){ const geo=new T.BufferGeometry().setFromPoints(list); const p=new T.Points(geo,new T.PointsMaterial({color:col(c),map:dot,size,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false})); parent.add(p); return p; }
+  function cloud(n,min,max){ return Array.from({length:n},() => new T.Vector3().setFromSphericalCoords(min+Math.random()*(max-min),Math.acos(2*Math.random()-1),Math.random()*Math.PI*2)); }
+  function ring(parent,r,tube,c,o=1,arc=Math.PI*2){ return add(parent,new T.TorusGeometry(r,tube,8,128,arc),holo(c,o)); }
+  const chrome = h => mat(h,{metalness:.85,roughness:.22,flatShading:true});
+  /* projector platform with a light cone */
+  function projector(parent,y,c){
+    const g=new T.Group(); g.position.y=y; parent.add(g);
+    add(g,cyl(1.7,2,.22,8),chrome("#1a2740"));
+    [1.25,1.65,2.15].forEach((r,i) => { ring(g,r,.018,c,.9-i*.25).rotation.x=Math.PI/2; });
+    add(g,new T.CylinderGeometry(2,1.2,1.5,48,1,true),holo(c,.055),0,.85,0);
+    const ticks=new T.Group(); g.add(ticks);
+    for(let i=0;i<36;i++){ const a=i/36*Math.PI*2; add(ticks,box(.05,.03,i%3?.12:.28),holo(c,.8),Math.sin(a)*1.9,.13,Math.cos(a)*1.9).rotation.y=a; }
+    return ticks;
+  }
+
+  /* ---------- 1. quantum core ---------- */
+  stage("deskStage",[0,2.2,11],[0,0,0],3.2, root => {
+    const ticks = projector(root,-2.6,CYAN);
+    const core = new T.Group(); core.position.y=.25; root.add(core);
+    const heart = add(core,new T.IcosahedronGeometry(.85,0),chrome("#24305c"));
+    edges(heart,heart.geometry,CYAN);
+    const glow = halo(core,VIOLET,4.2,.65); halo(core,CYAN,2.2,.35);
+    const shellGeo = new T.IcosahedronGeometry(1.4,1);
+    const shell = edges(core,shellGeo,VIOLET,.55);
+    points(shell,Array.from({length:shellGeo.attributes.position.count},(_,i) => new T.Vector3().fromBufferAttribute(shellGeo.attributes.position,i)),CYAN,.16);
+    const gyros = [[1.9,CYAN],[2.25,VIOLET],[2.6,GOLD]].map(([r,c],i) => {
+      const g=new T.Group(); core.add(g);
+      add(g,new T.TorusGeometry(r,.045,12,128),chrome("#6f86b8"));
+      for(let k=0;k<3;k++) ring(g,r,.062,c,.95,.55).rotation.z=k*Math.PI*2/3;
+      const bead=add(g,new T.SphereGeometry(.09,16,12),holo(c)); halo(bead,c,.8,.9);
+      g.userData={bead,r}; return g;
+    });
+    const stars = points(root,cloud(450,2.8,4),CYAN,.06);
+    const panels = [["Route::apiResource()","->middleware('auth')",CYAN],["const App = () => {","  return <Hologram/>",VIOLET],["SELECT * FROM ideas","WHERE status='live';",GOLD]].map(([a,b,c]) => {
+      const tex=canvasTex(384,192,x => { x.fillStyle="rgba(10,30,55,.8)"; x.fillRect(0,0,384,192); x.strokeStyle=c; x.lineWidth=4; x.strokeRect(2,2,380,188); x.fillStyle=c; x.fillRect(18,22,70,8); x.font="28px monospace"; x.fillText(a,18,86); x.fillText(b,18,128); x.globalAlpha=.4; x.fillRect(18,154,240,6); });
+      return add(root,new T.PlaneGeometry(1.5,.75),new T.MeshBasicMaterial({map:tex,transparent:true,opacity:.92,side:T.DoubleSide,depthWrite:false,toneMapped:false}));
+    });
+    return { tick(t){
+      heart.rotation.set(t*.3,t*.5,0); shell.rotation.set(-t*.12,-t*.22,0);
+      glow.scale.setScalar(4.2+Math.sin(t*2)*.35);
+      gyros.forEach((g,i) => { g.rotation.set(1.2+i*.9+t*(.25+i*.08),i*.7+t*(.35-i*.09),0); const a=t*(1.1-i*.2); g.userData.bead.position.set(Math.cos(a)*g.userData.r,Math.sin(a)*g.userData.r,0); });
+      panels.forEach((p,i) => { const a=t*.22+i*Math.PI*2/3; p.position.set(Math.sin(a)*2.9,[1.4,-.5,.5][i]+Math.sin(t+i)*.12,Math.cos(a)*2.9); p.rotation.y=Math.sin(a)*.45; });
+      stars.rotation.y=t*.05; ticks.rotation.y=t*.3;
+    }};
+  });
+
+  /* ---------- 2. holographic skill ring (tap a node) ---------- */
+  stage("keyStage",[0,0,11.5],[0,0,0],1.4, (root,camera,canvas) => {
+    const hexGeo = cyl(.66,.66,.2,6), hits = [];
+    const nodes = SKILLS.map((s,i) => {
+      const a = Math.PI/2 - i/SKILLS.length*Math.PI*2, g = new T.Group(); root.add(g);
+      g.position.set(Math.cos(a)*2.4,Math.sin(a)*2.4,0);
+      const c = [CYAN,VIOLET,GOLD][i%3];
+      const hex = add(g,hexGeo,chrome("#17233f")); hex.rotation.x=Math.PI/2; hex.userData.i=i; hits.push(hex);
+      edges(hex,hexGeo,c);
+      const label = canvasTex(256,256,x => { x.textAlign="center"; x.textBaseline="middle"; x.fillStyle="#fff"; x.font="800 "+(s[1].length>2?70:96)+"px system-ui,sans-serif"; x.fillText(s[1],128,108); x.fillStyle=c; x.font="600 34px system-ui,sans-serif"; x.fillText(s[0],128,182); });
+      add(g,new T.PlaneGeometry(1.05,1.05),new T.MeshBasicMaterial({map:label,transparent:true,depthWrite:false,toneMapped:false}),0,0,.115);
+      g.userData = {x:g.position.x,y:g.position.y,glow:halo(g,c,2.2,0)}; g.userData.glow.position.z=-.2;
+      return g;
+    });
+    const core = new T.Group(); root.add(core);
+    const orb = add(core,new T.OctahedronGeometry(.65,0),chrome("#2b3470")); edges(orb,orb.geometry,CYAN);
+    halo(core,CYAN,2.8,.5);
+    const rings = [1.05,1.35].map((r,i) => ring(core,r,.015,i?VIOLET:CYAN,.8,Math.PI*1.5));
+    ring(root,2.4,.008,CYAN,.3).position.z=-.15;
+    ring(root,3.2,.012,VIOLET,.35).position.z=-.4;
+    const beam = add(root,box(1,.025,.025),holo(GOLD,.9));
+    const dust = points(root,cloud(220,2.5,3.8),VIOLET,.055);
+    const ray = new T.Raycaster(), pt = new T.Vector2();
+    return {
+      tap(e){ const r=canvas.getBoundingClientRect(); pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(pt,camera);
+        const hit = ray.intersectObjects(hits,false)[0]; if(hit) select(hit.object.userData.i); },
+      tick(t,dt){
+        const ease = Math.min(1,(dt||.016)*8);
+        nodes.forEach((n,i) => { const on=i===active;
+          n.position.z += ((on?.8:Math.sin(t*1.4+i)*.1)-n.position.z)*ease;
+          n.scale.setScalar(n.scale.x+((on?1.2:1)-n.scale.x)*ease);
+          n.userData.glow.material.opacity = on?.75:.12; });
+        const n = nodes[active].userData, len = Math.hypot(n.x,n.y);
+        beam.position.set(n.x/2,n.y/2,.1); beam.scale.x=len*.7; beam.rotation.z=Math.atan2(n.y,n.x);
+        orb.rotation.set(t*.4,t*.7,0); rings[0].rotation.set(t*.8,t*.3,0); rings[1].rotation.set(t*.2,-t*.6,t*.5);
+        dust.rotation.z=t*.04;
+      }
+    };
+  });
+
+  /* ---------- 3. hologram graduation cap ---------- */
+  stage("capStage",[0,1.8,10.5],[0,-.1,0],3.6, root => {
+    const ticks = projector(root,-2.3,VIOLET);
+    const cap = new T.Group(); root.add(cap);
+    function part(geo,c,x=0,y=0,z=0){ const m=add(cap,geo,holo(c,.14),x,y,z); edges(m,geo,c); return m; }
+    part(box(3,.14,3),CYAN,0,.75,0).rotation.y=Math.PI/4;
+    part(new T.CylinderGeometry(1.05,1.2,.85,12),CYAN,0,.22,0);
+    part(cyl(.18,.18,.12,12),GOLD,0,.88,0);
+    const curve = new T.CatmullRomCurve3([new T.Vector3(0,.92,0),new T.Vector3(.9,.9,.4),new T.Vector3(1.5,.82,.7),new T.Vector3(1.75,.25,.82),new T.Vector3(1.75,-.25,.82)]);
+    add(cap,new T.TubeGeometry(curve,64,.032,8),holo(GOLD));
+    const tip = part(cyl(.07,.22,.55,10),GOLD,1.75,-.5,.82); halo(tip,GOLD,1.1,.7);
+    halo(cap,VIOLET,4.5,.35);
+    const orbits = [2.4,2.75].map((r,i) => { const g=new T.Group(); root.add(g); ring(g,r,.012,i?GOLD:CYAN,.65); const s=add(g,new T.SphereGeometry(.08,12,10),holo(i?GOLD:CYAN),r,0,0); halo(s,i?GOLD:CYAN,.7,.9); return g; });
+    const rise = Array.from({length:140},() => { const a=Math.random()*6.283, r=Math.random()*1.7; return new T.Vector3(Math.cos(a)*r,Math.random()*3.6,Math.sin(a)*r); });
+    const bits = points(root,rise,CYAN,.08), pos = bits.geometry.attributes.position;
+    const scan = ring(root,1.9,.012,CYAN,.8); scan.rotation.x=Math.PI/2;
+    return { tick(t){
+      cap.position.y=.2+Math.sin(t*1.1)*.15; cap.rotation.set(.1,t*.4,-.06);
+      orbits.forEach((o,i) => o.rotation.set(1.25+i*.35,.3-i*.6,t*(i?-.5:.4)));
+      rise.forEach((v,i) => pos.setXYZ(i,v.x,-2.2+(v.y+t*.45)%3.6,v.z)); pos.needsUpdate=true;
+      scan.position.y=-2+(t*.6)%3.4; scan.material.opacity=.5*(1-((t*.6)%3.4)/3.4);
+      ticks.rotation.y=-t*.3;
+    }};
+  });
+
+  /* ---------- 4. global signal globe ---------- */
+  stage("phoneStage",[0,.8,11],[0,0,0],2.4, root => {
+    const R = 2, globe = new T.Group(); globe.rotation.z=.25; root.add(globe);
+    add(globe,new T.SphereGeometry(R*.97,48,32),mat("#0a1633",{metalness:.6,roughness:.35}));
+    edges(globe,new T.IcosahedronGeometry(R,2),VIOLET,.3);
+    points(globe,Array.from({length:900},(_,i) => new T.Vector3().setFromSphericalCoords(R*1.005,Math.acos(1-2*(i+.5)/900),i*2.39996)),CYAN,.065);
+    halo(root,CYAN,7,.28);
+    const at = (phi,theta,r=R) => new T.Vector3().setFromSphericalCoords(r,phi,theta);
+    const home = at(1.3,.2,R*1.02);
+    const beacon = add(globe,new T.SphereGeometry(.09,16,12),holo(GOLD)); beacon.position.copy(home); halo(beacon,GOLD,1.2,1);
+    const pulse = ring(globe,.22,.014,GOLD,1); pulse.position.copy(home); pulse.lookAt(home.clone().multiplyScalar(2));
+    const links = [[.6,-.9],[1.9,1.3],[.8,1.6],[2.1,-.6],[1.2,-1.7],[1.5,2.6]].map(([phi,th],i) => {
+      const end = at(phi,th), mid = home.clone().add(end).normalize().multiplyScalar(R*1.55);
+      const curve = new T.QuadraticBezierCurve3(home,mid,end), c = i%2?PINK:CYAN;
+      add(globe,new T.TubeGeometry(curve,48,.012,6),holo(c,.6));
+      const packet = add(globe,new T.SphereGeometry(.055,10,8),holo("#ffffff")); halo(packet,c,.55,1);
+      const node = add(globe,new T.SphereGeometry(.05,10,8),holo(c)); node.position.copy(end);
+      return {curve,packet};
+    });
+    const sats = [[2.7,CYAN],[3.05,VIOLET]].map(([r,c],i) => { const g=new T.Group(); root.add(g); ring(g,r,.01,c,.55);
+      const s=new T.Group(); s.position.x=r; g.add(s); add(s,box(.18,.18,.18),chrome("#c7d6f5")); [-.32,.32].forEach(y => add(s,box(.04,.38,.2),holo(c,.75),0,y,0)); return g; });
+    const stars = points(root,cloud(250,3.2,4.2),VIOLET,.05);
+    return { tick(t){
+      globe.rotation.y=Math.sin(t*.25)*.7;
+      links.forEach((l,i) => l.packet.position.copy(l.curve.getPoint((t*.3+i*.17)%1)));
+      const q=(t*.7)%1; pulse.scale.setScalar(1+q*2.5); pulse.material.opacity=1-q;
+      sats.forEach((s,i) => s.rotation.set(1.3-i*.55,.25+i*.5,t*(i?-.35:.45)));
+      stars.rotation.y=t*.03;
+    }};
+  });
+}
+try { if (window.THREE) init3D(); else noGL(); } catch (err) { console.error(err); noGL(); }
+</script>
+
+</body></html>
